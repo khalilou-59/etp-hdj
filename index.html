@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bibliothèque ETP — Harnais ETP v3.1</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --soft: #eef2f7;
+      --border: #d9e2ec;
+      --text: #102a43;
+      --muted: #486581;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --alert-bg: #fef2f2;
+      --alert-text: #991b1b;
+      --alert-border: #fecaca;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --purple-bg: #f5f3ff;
+      --purple-text: #5b21b6;
+      --purple-border: #ddd6fe;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(16, 42, 67, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      margin-bottom: 20px;
+    }
+    .header-inner, .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .container { padding-bottom: 64px; }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 21px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    .private-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #102a43;
+      color: #fff;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .stat-chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .stat-chip.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .stat-chip.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-toggle-on { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-input {
+      flex: 1 1 280px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .search-input:focus { outline: 2px solid var(--primary-border); border-color: var(--primary); background: #fff; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16, 42, 67, 0.08); }
+    .card h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge-soft { background: var(--soft); color: var(--muted); border-color: var(--border); }
+
+    .mol-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mol-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .meta-small { font-size: 12.5px; color: var(--muted); }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Vue Détail */
+    .hidden { display: none !important; }
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .status-banner.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .status-banner.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero h2 { margin: 8px 0 6px; font-size: 22px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .meta-grid strong { display: block; font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+
+    .seq-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .section-card h3 { margin: 0 0 12px; font-size: 17.5px; color: var(--text); }
+
+    .etp-block {
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .etp-block:last-child { margin-bottom: 0; }
+    .etp-block-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+    .etp-block.clinique { background: var(--blue-bg); border-color: var(--blue-border); }
+    .etp-block.clinique .etp-block-title { color: var(--blue-text); }
+    .etp-block.chaine { background: var(--soft); border-color: var(--border); }
+    .etp-block.vulgarisation { background: var(--ok-bg); border-color: var(--ok-border); }
+    .etp-block.vulgarisation .etp-block-title { color: var(--ok-text); }
+    .etp-block.relance { background: var(--purple-bg); border-color: var(--purple-border); }
+    .etp-block.relance .etp-block-title { color: var(--purple-text); }
+
+    .danger-card {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .danger-card h3 { margin: 0 0 10px; color: var(--alert-text); font-size: 17px; }
+
+    .audit-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .audit-card h3 { margin: 0 0 8px; font-size: 16px; }
+
+    .md-content ul { margin: 6px 0; padding-left: 20px; }
+    .md-content li { margin-bottom: 5px; }
+    .md-content p { margin: 6px 0; }
+    .md-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(15, 118, 110, 0.1);
+      color: #0f766e;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .arrow { font-weight: 700; color: var(--primary); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-switch button.active { background: var(--primary); color: #fff; }
+
+    @media print {
+      body { background: #fff; font-size: 11.5px; line-height: 1.4; }
+      header.app-header, .detail-top, .seq-nav, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero, .section-card, .danger-card, .audit-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🛡️ Bibliothèque Harnais ETP v3.1 <span class="private-pill">🩺 Support soignant</span></h1>
+        <p id="generatedMeta">Support de travail soignant — Ne remplace pas un avis médical ni un RCP officiel · Zéro donnée patient</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"><div id="statsStrip" class="stats-strip"></div><a class="btn" style="padding:6px 11px; font-size:12.5px; text-decoration:none;" href="https://khalilou-59.github.io/docu-debats-hdj/">🎬 Docu-Débats</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LISTE PRINCIPALE -->
+    <section id="listView">
+      <div class="main-nav">
+        <div class="nav-tabs">
+          <button id="tabAteliers" class="btn btn-active">🧪 Ateliers ETP</button>
+          <button id="tabFiches" class="btn">📚 Fiches-sources &amp; Mémento RCP</button>
+        </div>
+        <button id="btnValidOnly" class="btn" title="Afficher uniquement les contenus validés par un soignant (Boucle 4)">
+          ✅ Validés uniquement : NON
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <input id="searchInput" class="search-input" type="search" placeholder="Rechercher un médicament, une interaction, un symptôme ou un thème (ex : Xeroquel, Téralithe, CBD, Leponex, sommeil, grossesse)..." />
+        </div>
+        <div id="familyChips" class="chips"></div>
+      </div>
+
+      <div id="resultsInfo" class="meta-small" style="margin-bottom:12px;"></div>
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+
+    <!-- VUE DÉTAIL -->
+    <section id="detailView" class="hidden">
+      <div class="detail-top">
+        <button id="btnBack" class="btn">← Retour à la bibliothèque</button>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div id="atelierModeWrap" class="mode-switch hidden" title="Masquer les blocs techniques pour projeter ou imprimer un support patient">
+            <button id="modeSoignant" class="active">🩺 Vue Animateur</button>
+            <button id="modePatient">👥 Vue Patient</button>
+          </div>
+          <button id="btnPrint" class="btn btn-primary">🖨️ Imprimer A4</button>
+        </div>
+      </div>
+      <div id="detailContent"></div>
+    </section>
+  </main>
+
+  <script src="./catalogue_etp.js"></script>
+  <script>
+    (function () {
+      const DATA = window.HARNAIS_ETP_DATA || { stats: {}, ateliers: [], fiches: [] };
+      let activeTab = "ateliers";
+      let searchQuery = "";
+      let activeFamily = "Toutes";
+      let validOnly = false;
+      let currentView = null; // { type: "atelier" | "fiche", item }
+      let patientMode = false;
+
+      const $ = id => document.getElementById(id);
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderInlineMd(raw) {
+        let s = escapeHtml(raw);
+        // Formules simples $C_{max}$ / $t_{1/2}$
+        s = s.replace(/\$C_\{max\}\$/g, "C<sub>max</sub>");
+        s = s.replace(/\$t_\{1\/2\}\$/g, "t<sub>1/2</sub>");
+        s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        s = s.replace(/➔/g, '<span class="arrow">➔</span>');
+        return s;
+      }
+
+      function renderMd(mdText) {
+        const lines = String(mdText || "").split("\n");
+        let html = "";
+        let inList = false;
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            if (inList) { html += "</ul>"; inList = false; }
+            return;
+          }
+          const bulletMatch = trimmed.match(/^(?:[-*]|\d+\.)\s+(.+)$/);
+          if (bulletMatch) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += `<li>${renderInlineMd(bulletMatch[1])}</li>`;
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += `<p>${renderInlineMd(trimmed)}</p>`;
+          }
+        });
+        if (inList) html += "</ul>";
+        return `<div class="md-content">${html}</div>`;
+      }
+
+      function renderHeader() {
+        const s = DATA.stats || {};
+        $("generatedMeta").textContent = `Support de travail soignant (ne remplace pas un avis médical / RCP officiel) · Synchronisé le ${DATA.generatedAt || "?"} · Zéro donnée patient`;
+        $("statsStrip").innerHTML = `
+          <span class="stat-chip ok">✅ Validés : ${s.ateliersValides || 0} atelier · ${s.fichesValidees || 0} fiches</span>
+          <span class="stat-chip warn">🧪 En cours : ${s.ateliersBrouillons || 0} brouillon · ${s.fichesACompleter || 0} fiches à compléter</span>
+        `;
+      }
+
+      function renderFamilyChips() {
+        if (activeTab !== "fiches") {
+          $("familyChips").innerHTML = "";
+          return;
+        }
+        const families = ["Toutes", ...Array.from(new Set(DATA.fiches.map(f => f.famille)))];
+        $("familyChips").innerHTML = families.map(fam => `
+          <button class="chip ${fam === activeFamily ? "active" : ""}" data-fam="${escapeHtml(fam)}">${escapeHtml(fam)}</button>
+        `).join("");
+        $("familyChips").querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeFamily = btn.dataset.fam;
+            renderFamilyChips();
+            renderList();
+          });
+        });
+      }
+
+      function renderList() {
+        const q = searchQuery.trim().toLowerCase();
+        $("tabAteliers").className = `btn ${activeTab === "ateliers" ? "btn-active" : ""}`;
+        $("tabFiches").className = `btn ${activeTab === "fiches" ? "btn-active" : ""}`;
+        $("btnValidOnly").className = `btn ${validOnly ? "btn-toggle-on" : ""}`;
+        $("btnValidOnly").textContent = `✅ Validés uniquement : ${validOnly ? "OUI" : "NON"}`;
+
+        if (activeTab === "ateliers") {
+          const items = DATA.ateliers.filter(a => {
+            if (validOnly && !a.estValide) return false;
+            if (q && !a.searchBlob.includes(q)) return false;
+            return true;
+          });
+          $("resultsInfo").textContent = `${items.length} atelier${items.length > 1 ? "s" : ""} affiché${items.length > 1 ? "s" : ""} (sur ${DATA.ateliers.length})`;
+          if (!items.length) {
+            $("cardsGrid").innerHTML = `<div class="card"><p class="meta-small">Aucun atelier ne correspond à ce filtre. ${validOnly ? "Astuce : votre atelier actuel est encore au statut Brouillon (désactivez « Validés uniquement » pour le consulter)." : ""}</p></div>`;
+            return;
+          }
+          $("cardsGrid").innerHTML = items.map(a => `
+            <article class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+                <span class="badge ${a.estValide ? "badge-ok" : "badge-warn"}">
+                  ${a.estValide ? "✅ Validé (Boucle 4)" : "🧪 Brouillon (Boucle 2)"}
+                </span>
+                <span class="badge badge-soft">${a.nbSequences} séquences</span>
+              </div>
+              <h2>${escapeHtml(a.titre)}</h2>
+              <div class="meta-small"><strong>Public :</strong> ${escapeHtml(a.publicCible)}</div>
+              <div class="meta-small"><strong>Fichier :</strong> <code>${escapeHtml(a.fichier)}</code></div>
+              <div class="card-footer">
+                <span class="meta-small">${a.estValide ? "Prêt pour séance" : "Relecture soignant requise"}</span>
+                <button class="btn btn-primary open-atelier" data-id="${escapeHtml(a.id)}">Ouvrir l'atelier →</button>
+              </div>
+            </article>
+          `).join("");
+          $("cardsGrid").querySelectorAll(".open-atelier").forEach(btn => {
+            btn.addEventListener("click", () => openDetail("atelier", btn.dataset.id));
+          });
+        } else {
+          const items = DATA.fiches.filter(f => {
+            if (validOnly && !f.estValide) return false;
+            if (activeFamily !== "Toutes" && f.famille !== activeFamily) return false;
+            if (q && !f.searchBlob.includes(q)) return false;
+            return true;
+          });
+          $("resultsInfo").textContent = `${items.length} fiche${items.length > 1 ? "s" : ""}-source${items.length > 1 ? "s" : ""} affichée${items.length > 1 ? "s" : ""} (sur ${DATA.fiches.length})`;
+          if (!items.length) {
+            $("cardsGrid").innerHTML = `<div class="card"><p class="meta-small">Aucune fiche-source ne correspond à cette recherche.</p></div>`;
+            return;
+          }
+          $("cardsGrid").innerHTML = items.map(f => `
+            <article class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+                <span class="badge ${f.estValide ? "badge-ok" : "badge-warn"}">
+                  ${f.estValide ? "✅ Validé par soignant" : "⚠️ À compléter"}
+                </span>
+                <span class="badge badge-soft">${escapeHtml(f.famille)}</span>
+              </div>
+              <h2>${escapeHtml(f.titre)}</h2>
+              <div class="meta-small">${escapeHtml(f.categorie)}</div>
+              ${f.molecules && f.molecules.length ? `<div class="mol-row">${f.molecules.map(m => `<span class="mol-tag">${escapeHtml(m)}</span>`).join("")}</div>` : ""}
+              <div class="card-footer">
+                <span class="meta-small">Vérif. : ${escapeHtml(f.dateVerif)}</span>
+                <button class="btn btn-primary open-fiche" data-id="${escapeHtml(f.id)}">Consulter →</button>
+              </div>
+            </article>
+          `).join("");
+          $("cardsGrid").querySelectorAll(".open-fiche").forEach(btn => {
+            btn.addEventListener("click", () => openDetail("fiche", btn.dataset.id));
+          });
+        }
+      }
+
+      function renderDetail() {
+        if (!currentView) return;
+        const { type, item } = currentView;
+
+        if (type === "atelier") {
+          $("atelierModeWrap").classList.remove("hidden");
+          $("modeSoignant").classList.toggle("active", !patientMode);
+          $("modePatient").classList.toggle("active", patientMode);
+
+          const banner = item.estValide
+            ? `<div class="status-banner ok">✅ Atelier validé en Boucle 4 — prêt pour l'animation.</div>`
+            : `<div class="status-banner warn">⚠️ <strong>BROUILLON (Boucle 2)</strong> — ${escapeHtml(item.statutRaw)}. Relecture soignant et validation des fiches-sources requises avant passage en <code>ateliers/valides/</code>.</div>`;
+
+          const seqPills = `
+            <div class="seq-nav no-print">
+              ${item.sequences.map((s, idx) => `<a class="chip" href="#seq-${idx}">Séquence ${idx + 1}</a>`).join("")}
+              ${item.anglesMorts ? `<a class="chip" href="#angles-morts">⚠️ Drapeaux rouges</a>` : ""}
+              ${!patientMode && item.audit ? `<a class="chip" href="#audit-bloc">🔍 Audit</a>` : ""}
+            </div>
+          `;
+
+          const seqHtml = item.sequences.map((seq, idx) => {
+            const visibleBlocks = seq.blocs.filter(b => {
+              if (!patientMode) return true;
+              return b.type === "vulgarisation" || b.type === "relance";
+            });
+            return `
+              <div id="seq-${idx}" class="section-card">
+                <h3>${escapeHtml(seq.titre)}</h3>
+                ${visibleBlocks.map(b => `
+                  <div class="etp-block ${b.type}">
+                    ${b.label ? `<div class="etp-block-title">${renderInlineMd(b.label)}</div>` : ""}
+                    ${renderMd(b.contenu)}
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          }).join("");
+
+          const dangerHtml = item.anglesMorts ? `
+            <div id="angles-morts" class="danger-card">
+              <h3>⚠️ Drapeaux rouges &amp; Signes d'alerte à connaître</h3>
+              ${renderMd(item.anglesMorts)}
+            </div>
+          ` : "";
+
+          const auditHtml = (!patientMode && item.audit) ? `
+            <div id="audit-bloc" class="audit-card">
+              <h3>🔍 Audit &amp; Traçabilité (Harnais ETP v3.1)</h3>
+              ${renderMd(item.audit)}
+            </div>
+          ` : "";
+
+          $("detailContent").innerHTML = `
+            ${banner}
+            <div class="hero">
+              <span class="badge ${item.estValide ? "badge-ok" : "badge-warn"}">${item.estValide ? "✅ Validé" : "🧪 Brouillon"}</span>
+              ${patientMode ? `<span class="badge badge-ok" style="margin-left:6px;">👥 Mode Vue Patient (vulgarisation + relances uniquement)</span>` : ""}
+              <h2>${escapeHtml(item.titre)}</h2>
+              <div class="meta-grid">
+                <div><strong>Public cible</strong>${escapeHtml(item.publicCible)}</div>
+                <div><strong>Posture</strong>${escapeHtml(item.posture)}</div>
+                <div><strong>Fichier source</strong><code>${escapeHtml(item.fichier)}</code></div>
+              </div>
+            </div>
+            ${seqPills}
+            ${seqHtml}
+            ${dangerHtml}
+            ${auditHtml}
+          `;
+        } else {
+          $("atelierModeWrap").classList.add("hidden");
+          const banner = item.estValide
+            ? `<div class="status-banner ok">✅ <strong>Validé par soignant</strong> — ${escapeHtml(item.statutRaw)} (vérifié le ${escapeHtml(item.dateVerif)}).</div>`
+            : `<div class="status-banner warn">⚠️ <strong>Fiche au statut « À compléter »</strong> — ${escapeHtml(item.statutRaw)}. Vérifier les données cliniques dans les RCP / sources primaires avant validation d'un atelier.</div>`;
+
+          $("detailContent").innerHTML = `
+            ${banner}
+            <div class="hero">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                <span class="badge ${item.estValide ? "badge-ok" : "badge-warn"}">${item.estValide ? "✅ Validé" : "⚠️ À compléter"}</span>
+                <span class="badge badge-soft">${escapeHtml(item.famille)}</span>
+              </div>
+              <h2>${escapeHtml(item.titre)}</h2>
+              <div class="meta-grid">
+                <div><strong>Catégorie</strong>${escapeHtml(item.categorie)}</div>
+                <div><strong>Date vérification humaine</strong>${escapeHtml(item.dateVerif)}</div>
+                <div><strong>Fichier</strong><code>${escapeHtml(item.fichier)}</code></div>
+              </div>
+              ${item.sources ? `<div style="margin-top:12px; font-size:13px;"><strong>Sources primaires :</strong> ${renderInlineMd(item.sources)}</div>` : ""}
+            </div>
+            ${item.sections.map(sec => `
+              <div class="section-card">
+                <h3>${escapeHtml(sec.titre)}</h3>
+                ${renderMd(sec.contenu)}
+              </div>
+            `).join("")}
+          `;
+        }
+      }
+
+      function openDetail(type, id) {
+        const list = type === "atelier" ? DATA.ateliers : DATA.fiches;
+        const found = list.find(x => x.id === id);
+        if (!found) return;
+        currentView = { type, item: found };
+        patientMode = false;
+        $("listView").classList.add("hidden");
+        $("detailView").classList.remove("hidden");
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      $("tabAteliers").addEventListener("click", () => { activeTab = "ateliers"; renderFamilyChips(); renderList(); });
+      $("tabFiches").addEventListener("click", () => { activeTab = "fiches"; renderFamilyChips(); renderList(); });
+      $("btnValidOnly").addEventListener("click", () => { validOnly = !validOnly; renderList(); });
+      $("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderList(); });
+      $("btnBack").addEventListener("click", () => {
+        currentView = null;
+        $("detailView").classList.add("hidden");
+        $("listView").classList.remove("hidden");
+      });
+      $("modeSoignant").addEventListener("click", () => { patientMode = false; renderDetail(); });
+      $("modePatient").addEventListener("click", () => { patientMode = true; renderDetail(); });
+      $("btnPrint").addEventListener("click", () => window.print());
+
+      renderHeader();
+      renderFamilyChips();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
