@@ -234,46 +234,124 @@
     .token-card .organ-name { font-size: 14px; }
     .token-card .organ-hint { font-size: 10.5px; }
 
-    /* Page 4 — Mémo Animateur + Plan paperboard 90x80 cm */
-    .memo-grid {
+    /* Pages 4 & 5 — Conducteur détaillé animateur */
+    .prep-grid {
       display: grid;
-      grid-template-columns: 78mm 1fr;
-      gap: 5mm;
+      grid-template-columns: 1fr 66mm;
+      gap: 4.5mm;
       margin-bottom: 4mm;
     }
     .board-preview {
-      border: 2px solid var(--ink);
-      border-radius: 6px;
+      border: 1.8px solid var(--ink);
+      border-radius: 7px;
       background: #fff;
-      padding: 3.5mm;
+      padding: 3mm;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
     }
     .board-preview-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--teal);
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       text-align: center;
     }
-    .memo-section {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+
+    .phase-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
       padding: 8px 11px;
-      margin-bottom: 4mm;
+      margin-bottom: 3.5mm;
       background: #fff;
     }
-    .memo-section h2 { margin: 0 0 5px; font-size: 13px; color: var(--teal); }
+    .phase-card.pause {
+      background: #f8fafc;
+      border-style: dashed;
+      border-color: #94a3b8;
+      padding: 6px 11px;
+    }
+    .phase-card.bonus {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+    }
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .phase-head h2 {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .phase-time {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .phase-card.bonus .phase-time {
+      background: #fef3c7;
+      color: var(--amber);
+      border-color: #fcd34d;
+    }
+    .phase-obj {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 5px;
+    }
+    .script-box {
+      background: var(--teal-soft);
+      border-left: 3.5px solid var(--teal);
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+      font-size: 11.8px;
+      margin: 4px 0;
+    }
+    .relance-box {
+      background: #f5f3ff;
+      border-left: 3.5px solid #6d28d9;
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+      font-size: 11.8px;
+      margin: 4px 0;
+      color: #3b0764;
+    }
+    .mini-list {
+      margin: 3px 0;
+      padding-left: 17px;
+      font-size: 11.8px;
+    }
+    .mini-list li { margin-bottom: 3px; }
+
+    .check-list {
+      list-style: none;
+      margin: 3px 0 0;
+      padding: 0;
+      font-size: 11.8px;
+    }
+    .check-list li { margin-bottom: 4px; }
+
     .flow-chain {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 3.5px;
+      font-size: 11.2px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin: 4px 0;
     }
     .flow-node {
       background: var(--teal-soft);
@@ -286,26 +364,26 @@
       border: 1px solid #bfdbfe;
       color: #1e3a8a;
       border-radius: 6px;
-      padding: 5px 8px;
+      padding: 4px 8px;
       font-size: 11.5px;
+      margin-top: 4px;
     }
-    table.chrono { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    table.chrono th, table.chrono td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
-    table.chrono th { background: #f1f5f9; font-size: 11px; }
-    .time-col { width: 72px; font-weight: 700; color: var(--teal); white-space: nowrap; }
-    .vf-list { margin: 0; padding-left: 16px; font-size: 11.5px; }
+
+    .vf-list { margin: 3px 0; padding-left: 17px; font-size: 11.8px; }
     .vf-list li { margin-bottom: 3px; }
     .tag-v { background: #dcfce7; color: #166534; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 10.5px; }
     .tag-f { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 10.5px; }
+
     .warn-box {
       background: var(--amber-soft);
       border: 1px solid #fde68a;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 11.5px;
+      padding: 6px 10px;
+      font-size: 11.2px;
       color: #78350f;
+      margin-top: auto;
     }
-    .warn-box ul { margin: 4px 0 0; padding-left: 16px; }
+    .warn-box ul { margin: 3px 0 0; padding-left: 16px; }
     .warn-box li { margin-bottom: 2px; }
 
     @page { size: A4 portrait; margin: 0; }
@@ -319,6 +397,8 @@
         page-break-after: always;
       }
       .page:last-child { page-break-after: auto; }
+      body.print-cards-only .page-guide { display: none !important; }
+      body.print-guide-only .page-cards { display: none !important; }
     }
   </style>
 </head>
@@ -326,20 +406,22 @@
   <div class="toolbar">
     <div class="toolbar-left">
       <a class="btn" href="./index.html">← Retour Bibliothèque ETP</a>
-      <strong style="font-size:13.5px;">✂️ Cartes Plein Dessin (Paperboard 90×80 cm · 4 pages A4 · Échelle 100 %)</strong>
+      <strong style="font-size:13.5px;">✂️ Cartes Plein Dessin (90×80 cm) + 📋 Conducteur Détaillé (5 pages A4)</strong>
     </div>
     <div class="toolbar-right">
-      <label class="toggle-label" title="Masquer les indices texte pour agrandir encore le dessin">
+      <label class="toggle-label" title="Masquer les indices texte sur les cartes pour le mode défi">
         <input type="checkbox" id="chkHideHints" />
         Mode Défi (sans indices)
       </label>
-      <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimer à 100 % (4 pages A4)</button>
+      <button class="btn" onclick="printMode('cards')">✂️ Cartes seules (p.1–3)</button>
+      <button class="btn" onclick="printMode('guide')">📋 Conducteur seul (p.4–5)</button>
+      <button class="btn btn-primary" onclick="printMode('all')">🖨️ Tout imprimer (5 pages)</button>
     </div>
   </div>
 
   <div id="printRoot">
     <!-- PAGE 1 : CERVEAU (15×8.6) + BOUCHE (12×6.8) + SANG (16×8.6) -->
-    <section class="page">
+    <section class="page page-cards">
       <div class="page-header">
         <h1>✂️ Planche 1/3 — Dessins Plein Cadre : Cerveau, Bouche &amp; Sang (Imprimer à 100 %)</h1>
         <span>Paperboard 90×80 cm · Lisible à 3–4 m</span>
@@ -422,7 +504,7 @@
     </section>
 
     <!-- PAGE 2 : FOIE (16×9.2) + ESTOMAC (15×9.2) + 2 JETONS COMPRIMÉS (9×5.8 chacun) -->
-    <section class="page">
+    <section class="page page-cards">
       <div class="page-header">
         <h1>✂️ Planche 2/3 — Dessins Plein Cadre : Foie, Estomac &amp; Jetons (Imprimer à 100 %)</h1>
         <span>Sur le paperboard : Foie à gauche · Estomac à droite</span>
@@ -512,7 +594,7 @@
     </section>
 
     <!-- PAGE 3 : INTESTIN GRÊLE (18×9.2) + REINS (17×8.4) + BUS ALBUMINE (17×7.4) -->
-    <section class="page">
+    <section class="page page-cards">
       <div class="page-header">
         <h1>✂️ Planche 3/3 — Dessins Plein Cadre : Intestin, Reins &amp; Bus Albumine (Imprimer à 100 %)</h1>
         <span>Total sur silhouette : ~80 cm / 90 cm</span>
@@ -601,17 +683,30 @@
       </div>
     </section>
 
-    <!-- PAGE 4 : PLAN DE PLACEMENT 90×80 CM + MÉMO ANIMATEUR -->
-    <section class="page">
+    <!-- PAGE 4/5 : CONDUCTEUR DÉTAILLÉ — PRÉPARATION + TEMPS 1, 2 & PAUSE (00 à 42 min) -->
+    <section class="page page-guide">
       <div class="page-header">
-        <h1>🩺 Page 4/4 — Guide Paperboard 90×80 cm &amp; Mémo Animateur (1h30)</h1>
-        <span>Fiche de table soignant</span>
+        <h1>📋 Conducteur Détaillé Animateur (1/2) — Préparation &amp; Temps 1 à Pause (00 – 42 min)</h1>
+        <span>Page 4/5 · Séance 1/3 (1h30)</span>
       </div>
 
-      <div class="memo-grid">
+      <div class="prep-grid">
+        <div class="phase-card" style="margin-bottom:0;">
+          <div class="phase-head">
+            <h2>🧰 Préparation salle &amp; matériel (H-10 min)</h2>
+            <span class="phase-time">Avant séance</span>
+          </div>
+          <ul class="check-list">
+            <li>☐ <strong>Paperboard 90 × 80 cm :</strong> tracer au marqueur le contour d'un buste humain (tête 0–23 cm, thorax 23–40 cm, abdomen 40–84 cm — voir schéma ci-contre).</li>
+            <li>☐ <strong>Cartes découpées :</strong> poser sur table les <strong>7 cartes-organes mélangées</strong> + boules de Patafix déjà roulées. Garder à part les 2 jetons comprimés et la carte <em>Bus Albumine</em>.</li>
+            <li>☐ <strong>Brainstorming :</strong> post-it + stylos (ou 2 marqueurs de couleurs différentes sur un second feuillet du paperboard).</li>
+            <li>☐ <strong>Confort :</strong> carafe d'eau, verres, chaise en demi-cercle face au paperboard (vérifier lisibilité à 3 m).</li>
+          </ul>
+        </div>
+
         <div class="board-preview">
-          <div class="board-preview-title">Plan Paperboard (90 × 80 cm)</div>
-          <svg width="240" height="270" viewBox="0 0 160 180" fill="none">
+          <div class="board-preview-title">Plan Silhouette (90 × 80 cm)</div>
+          <svg width="175" height="196" viewBox="0 0 160 180" fill="none">
             <rect x="2" y="2" width="156" height="176" rx="4" fill="#fcfdff" stroke="#94a3b8" stroke-width="1.5"/>
             <ellipse cx="80" cy="24" rx="20" ry="20" fill="#f8fafc" stroke="#102a43" stroke-width="1.8"/>
             <path d="M72 44 L72 51 L34 57 C27 59 24 65 24 75 L24 172 L136 172 L136 75 C136 65 133 59 126 57 L88 51 L88 44" fill="#f8fafc" stroke="#102a43" stroke-width="1.8"/>
@@ -629,89 +724,145 @@
             <text x="80" y="117" text-anchor="middle" font-size="6.5" font-weight="700" fill="#831843">INTESTIN</text>
             <rect x="58" y="132" width="44" height="16" rx="3" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1"/>
             <text x="80" y="142" text-anchor="middle" font-size="6.5" font-weight="700" fill="#4c1d95">REINS</text>
-            <text x="80" y="164" text-anchor="middle" font-size="5.8" fill="#486581">Marges : Bus + Jetons comprimés</text>
+            <text x="80" y="164" text-anchor="middle" font-size="5.8" fill="#486581">Marges : Bus + Jetons</text>
           </svg>
-          <div style="font-size:10.5px; color:#486581; text-align:center; margin-top:2px;">
-            <strong>Repère anatomique :</strong> en face du tableau,<br/><strong>Foie à gauche</strong> · <strong>Estomac à droite</strong>.
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:3.5mm;">
-          <div class="memo-section" style="margin-bottom:0;">
-            <h2>1. Corrigé du trajet oral (à valider après co-construction)</h2>
-            <div class="flow-chain">
-              <span class="flow-node">Bouche</span>➔
-              <span class="flow-node">Estomac</span>➔
-              <span class="flow-node">Intestin (absorption)</span>➔
-              <span class="flow-node">Foie (1er passage = EPP)</span>➔
-              <span class="flow-node">Sang (Bus)</span>➔
-              <span class="flow-node">Cerveau</span>➔
-              <span class="flow-node">Foie &amp; Reins (épuration)</span>
-            </div>
-            <div class="shortcut-box">
-              <strong>👅 Raccourci sublingual :</strong> <code>Sous la langue ➔ Sang ➔ Cerveau</code> (évite le 1er passage du foie ➔ action plus rapide, <em>pharmacocinetique_3.pdf &gt; p.24</em>).
-            </div>
-          </div>
-
-          <div class="memo-section" style="margin-bottom:0;">
-            <h2>2. Mini Vrai / Faux à main levée (Clôture)</h2>
-            <ol class="vf-list">
-              <li><em>« Un comprimé agit dès l'estomac. »</em> ➔ <span class="tag-f">FAUX</span> (intestin ➔ foie ➔ sang ➔ cerveau).</li>
-              <li><em>« Sous la langue, ça évite le 1er passage du foie et agit plus vite. »</em> ➔ <span class="tag-v">VRAI</span>.</li>
-              <li><em>« Foie et reins servent à transformer et éliminer le médicament. »</em> ➔ <span class="tag-v">VRAI</span>.</li>
-            </ol>
+          <div style="font-size:10px; color:#486581; text-align:center; margin-top:2px;">
+            Face au tableau : <strong>Foie à gauche</strong> · <strong>Estomac à droite</strong>
           </div>
         </div>
       </div>
 
-      <div class="memo-section">
-        <h2>3. Conducteur minuté de mardi matin (1h30 — Cycle de 3 séances)</h2>
-        <table class="chrono">
-          <thead>
-            <tr><th>Chrono</th><th>Étape</th><th>Animation participative &amp; Relances</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="time-col">00 – 15 min</td>
-              <td><strong>Accueil &amp; Météo</strong></td>
-              <td>Confidentialité, droit au silence, pas de réglage d'ordonnance en groupe. Météo rapide en <strong>1 mot</strong>.</td>
-            </tr>
-            <tr>
-              <td class="time-col">15 – 35 min</td>
-              <td><strong>Brainstorming</strong></td>
-              <td><em>« C'est quoi les médicaments pour vous ? »</em> — 2 colonnes neutres (ce qui aide / ce qui inquiète). Accueillir l'ambivalence.</td>
-            </tr>
-            <tr>
-              <td class="time-col">35 – 42 min</td>
-              <td><strong>☕ Pause (7 min)</strong></td>
-              <td>Indispensable en HDJ pour relancer l'attention avant le collage sur paperboard.</td>
-            </tr>
-            <tr>
-              <td class="time-col">42 – 64 min</td>
-              <td><strong>Puzzle Silhouette</strong></td>
-              <td>Distribuer les 7 cartes mélangées + Patafix. Le groupe les place sur la silhouette ➔ puis on fait voyager les 2 jetons comprimés.</td>
-            </tr>
-            <tr>
-              <td class="time-col">64 – 72 min</td>
-              <td><strong>🚌 Bus (Optionnel)</strong></td>
-              <td><strong>Si fatigue à 1h05 ➔ reporter en Séance 2.</strong> Sinon : bus = réserve (albumine) ; passager rouge descendu = forme libre active.</td>
-            </tr>
-            <tr>
-              <td class="time-col">72 – 90 min</td>
-              <td><strong>Vrai/Faux &amp; Sortie</strong></td>
-              <td>3 Vrai/Faux + tour de table (<em>1 découverte retenue</em>) + annonce Séance 2 (cerveau, repas/LP, effets gênants).</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- TEMPS 1 -->
+      <div class="phase-card">
+        <div class="phase-head">
+          <h2>1. Accueil, Cadre Sécurisant &amp; Météo du jour</h2>
+          <span class="phase-time">00 – 15 min (15 min)</span>
+        </div>
+        <p class="phase-obj">Objectif : créer la sécurité psychologique pour parler librement du vécu des médicaments sans craindre d'être jugé.</p>
+        <div class="script-box">
+          <strong>Ce que je dis (ouverture) :</strong> « Bienvenue dans cet atelier en 3 séances sur les médicaments. Ici, ce n'est pas un cours d'école et on ne modifie aucune ordonnance en groupe : on part de vos questions pour comprendre concrètement ce qui se passe dans le corps. »
+        </div>
+        <ul class="mini-list">
+          <li><strong>Règles posées en 1 min :</strong> confidentialité, respect de la parole, <strong>droit au silence</strong> (« je passe mon tour »), droit de sortir souffler 2 min si besoin.</li>
+          <li><strong>Tour de table &amp; Météo (10 min) :</strong> se présenter prénom + fonction, puis tour rapide en <strong>1 seul mot ou image météo</strong> (pour tenir les 15 min sans partir dans le récit du week-end).</li>
+        </ul>
+        <div class="relance-box">
+          <strong>💬 Question d'ouverture :</strong> « En un mot ou une météo (soleil, éclaircie, brouillard, vent…), comment arrivez-vous ce matin ? »
+        </div>
+      </div>
+
+      <!-- TEMPS 2 -->
+      <div class="phase-card">
+        <div class="phase-head">
+          <h2>2. Brainstorming — « C'est quoi les médicaments pour vous ? »</h2>
+          <span class="phase-time">15 – 35 min (20 min)</span>
+        </div>
+        <p class="phase-obj">Objectif : recueillir représentations, croyances et peurs avant tout apport (les représentations influencent le ressenti et l'observance — Pharmacodynamie.pdf &gt; p.5, 51-55).</p>
+        <ul class="mini-list">
+          <li><strong>Recueil actif (8 min) :</strong> distribuer 2–3 post-it à chacun (ou prise de parole notée en direct au tableau si difficulté d'écriture).</li>
+          <li><strong>Mise en commun en 2 colonnes neutres (9 min) :</strong> <em>« Ce que ça m'apporte / m'aide »</em> vs <em>« Ce qui m'inquiète, me pèse ou m'agace »</em>.</li>
+          <li><strong>Posture si mots forts (« poison », « camisole », « dépendance ») :</strong> ne jamais contredire frontalement ➔ valider le ressenti (<em>« vous sentez que ça pèse lourd sur votre corps »</em>) et noter le mot tel quel.</li>
+        </ul>
+        <div class="relance-box">
+          <strong>💬 Relances participatives :</strong> « Quels mots ou images vous viennent spontanément — en positif comme en négatif ? » · « Ce regard a-t-il changé depuis le début de votre suivi ? »
+        </div>
+        <div class="script-box">
+          <strong>Transition vers la pause (3 min) :</strong> « On voit que les deux existent en même temps : un traitement peut aider à tenir, tout en étant contraignant ou inquiétant. Juste après une petite pause, on va suivre ensemble le voyage d'un comprimé dans le corps pour y voir plus clair. »
+        </div>
+      </div>
+
+      <!-- PAUSE -->
+      <div class="phase-card pause" style="margin-bottom:0;">
+        <div class="phase-head" style="border-bottom:none; padding-bottom:0; margin-bottom:2px;">
+          <h2>☕ Micro-pause attentionnelle</h2>
+          <span class="phase-time">35 – 42 min (7 min)</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted);">
+          Boire un verre d'eau, se dégourdir les jambes ➔ relance la vigilance (essentiel sous psychotropes) avant l'atelier debout autour du paperboard.
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5/5 : CONDUCTEUR DÉTAILLÉ — TEMPS 3, 4 (OPTIONNEL) & 5 (42 à 90 min) -->
+    <section class="page page-guide">
+      <div class="page-header">
+        <h1>📋 Conducteur Détaillé Animateur (2/2) — Puzzle, Bus Optionnel &amp; Clôture (42 – 90 min)</h1>
+        <span>Page 5/5 · Séance 1/3 (1h30)</span>
+      </div>
+
+      <!-- TEMPS 3 -->
+      <div class="phase-card">
+        <div class="phase-head">
+          <h2>3. Atelier Participatif — « Le Puzzle du Chemin du Comprimé »</h2>
+          <span class="phase-time">42 – 64 min (22 min)</span>
+        </div>
+        <p class="phase-obj">Objectif : co-construire le trajet physiologique exact (PK), comprendre le 1er passage hépatique vs sublingual et le rôle foie/reins (pharmacocinetique_3.pdf &gt; p.23-24, 42-57).</p>
+        <ul class="mini-list">
+          <li><strong>3A · Co-construction en groupe (10 min) :</strong> distribuer les <strong>7 cartes-organes mélangées</strong> + Patafix. Consigne : <em>« Ensemble, placez chaque organe sur la silhouette et décidez dans quel ordre voyage un comprimé avalé, de l'entrée à la sortie ! »</em> Laisser débattre 5–6 min, puis ajuster et <strong>tracer les flèches au marqueur</strong> sur le paperboard :</li>
+        </ul>
+        <div class="flow-chain">
+          <span class="flow-node">1. Bouche</span>➔
+          <span class="flow-node">2. Estomac (dissolution)</span>➔
+          <span class="flow-node">3. Intestin (absorption)</span>➔
+          <span class="flow-node">4. Foie (1er passage = EPP)</span>➔
+          <span class="flow-node">5. Sang</span>➔
+          <span class="flow-node">6. Cerveau (cible)</span>➔
+          <span class="flow-node">7. Foie &amp; Reins (épuration)</span>
+        </div>
+        <div class="shortcut-box">
+          <strong>3B · Déplacement des 2 jetons comprimés (12 min) :</strong> faire avancer <strong>💊 Comprimé avalé</strong> (parcours complet) puis <strong>👅 Sous la langue</strong> (raccourci direct <code>Bouche ➔ Sang ➔ Cerveau</code> sans 1er passage par le foie ➔ action plus rapide).
+        </div>
+        <div class="script-box">
+          <strong>Vulgarisation prête à dire :</strong> « Quand on avale, le foie fait un <strong>premier tri à l'entrée</strong> avant que le médicament n'arrive dans le sang — votre dose est calculée pour ça. Sous la langue, il prend un <strong>raccourci direct vers le sang</strong>. Ensuite, une fois son travail fait au cerveau, le <strong>foie</strong> le transforme et les <strong>reins</strong> jouent le rôle de <strong>station d'épuration</strong> pour l'éliminer dans les urines. »
+        </div>
+        <div class="relance-box">
+          <strong>💬 Relances participatives :</strong> « Avant cet exercice, où pensiez-vous que le comprimé passait dans le sang ? » · « Avez-vous déjà remarqué qu'un comprimé sous la langue agit plus vite ? » · « Comprenez-vous mieux pourquoi on demande parfois une prise de sang (foie/reins) ou de bien boire ? »
+        </div>
+      </div>
+
+      <!-- TEMPS 4 -->
+      <div class="phase-card bonus">
+        <div class="phase-head">
+          <h2>4. Module Optionnel — « L'Analogie du Bus Albumine » (Liaison protéique)</h2>
+          <span class="phase-time">64 – 72 min (8 min)</span>
+        </div>
+        <p class="phase-obj">⚡ Décision terrain à 1h05 : si le groupe montre de la fatigue, <strong>STOP ici et reporter ce module en ouverture de Séance 2</strong> (avec les repas et Xeroquel LP).</p>
+        <div class="script-box" style="background:#ffffff; border-left-color:#d97706;">
+          <strong>Vulgarisation (annoncée comme image — pharmacocinetique_3.pdf &gt; p.28-30) :</strong> <em>[Coller la carte 🚌 Bus sur la zone Sang]</em> « C'est une comparaison pour imager ce qui se passe dans le sang : les protéines fabriquées grâce à nos repas (l'albumine) sont comme des <strong>bus</strong>. Les comprimés assis dans le bus voyagent en réserve et n'agissent pas encore. Seul le <strong>passager rouge descendu du bus</strong> (la forme libre) agit sur le cerveau. Si on mange très peu, il y a moins de bus ➔ trop de passagers libres d'un coup ➔ <strong>plus d'effets gênants (somnolence, malaise)</strong>, et non un traitement plus efficace. »
+        </div>
+        <div class="relance-box">
+          <strong>💬 Relance :</strong> « Les jours où vous sautez des repas ou n'avez pas faim, avez-vous déjà eu l'impression que votre traitement "tapait" plus fort ? »
+        </div>
+      </div>
+
+      <!-- TEMPS 5 -->
+      <div class="phase-card">
+        <div class="phase-head">
+          <h2>5. Ancrage Ludique (Vrai/Faux) &amp; Clôture</h2>
+          <span class="phase-time">72 – 90 min (18 min)</span>
+        </div>
+        <ul class="mini-list" style="margin-bottom:3px;">
+          <li><strong>Mini Vrai / Faux à main levée (6 min — ludique, zéro notation) :</strong></li>
+        </ul>
+        <ol class="vf-list">
+          <li><em>« Un comprimé agit dès qu'il arrive dans l'estomac. »</em> ➔ <span class="tag-f">FAUX</span> (intestin ➔ 1er tri foie ➔ sang ➔ cerveau).</li>
+          <li><em>« Un comprimé sous la langue évite le premier passage par le foie et agit plus vite. »</em> ➔ <span class="tag-v">VRAI</span>.</li>
+          <li><em>« Le foie et les reins servent à transformer et éliminer le médicament. »</em> ➔ <span class="tag-v">VRAI</span>.</li>
+        </ol>
+        <div class="relance-box">
+          <strong>💬 Tour de table de sortie (8 min, droit au silence maintenu) :</strong> « Avec quelle découverte, image ou question repartez-vous aujourd'hui ? »
+        </div>
+        <div class="script-box" style="margin-bottom:0;">
+          <strong>Lien Séance 2 (4 min) :</strong> « La semaine prochaine (Séance 2), on verra <strong>comment le médicament agit dans le cerveau</strong> (l'image clé-serrure), comment gérer les repas et les comprimés LP, et quoi faire face aux effets gênants. »
+        </div>
       </div>
 
       <div class="warn-box">
-        <strong>⚠️ 4 vigilances cliniques mardi matin :</strong>
+        <strong>⚠️ Gardes-fous soignant :</strong>
         <ul>
           <li><strong>Terminologie :</strong> ne pas dire « 2e passage hépatique » ➔ distinguer <em>1er passage à l'entrée (EPP)</em> puis <em>transformation/élimination</em> (foie + reins).</li>
-          <li><strong>Analogie du Bus :</strong> préciser que manger très peu (moins de bus) = <strong>risque d'effets indésirables / surdosage</strong>, jamais un traitement « plus efficace ».</li>
-          <li><strong>Image vs réel :</strong> annoncer explicitement <em>« c'est une comparaison pour imager »</em> (pensée concrète / littéralité).</li>
-          <li><strong>Impression :</strong> imprimer à <strong>échelle 100 % (taille réelle)</strong> pour respecter exactement les dimensions en cm (calibrées pour paperboard 90 × 80 cm).</li>
+          <li><strong>Image vs réel :</strong> toujours dire <em>« c'est une comparaison »</em> (pensée concrète / littéralité). · <strong>Aucune modification d'ordonnance en groupe</strong> (orienter en individuel).</li>
+          <li><strong>Statut Harnais ETP v3.1 :</strong> Brouillon Boucle 2 basé sur <code>medicaments_observance_iatrogenie.md</code> et <code>pharmacodynamie_bases_etp.md</code> (<em>À compléter</em>).</li>
         </ul>
       </div>
     </section>
@@ -721,6 +872,16 @@
     document.getElementById("chkHideHints").addEventListener("change", function (e) {
       document.getElementById("printRoot").classList.toggle("hide-hints", e.target.checked);
     });
+
+    function printMode(mode) {
+      document.body.classList.remove("print-cards-only", "print-guide-only");
+      if (mode === "cards") document.body.classList.add("print-cards-only");
+      if (mode === "guide") document.body.classList.add("print-guide-only");
+      window.print();
+      setTimeout(function () {
+        document.body.classList.remove("print-cards-only", "print-guide-only");
+      }, 400);
+    }
   </script>
 </body>
 </html>
