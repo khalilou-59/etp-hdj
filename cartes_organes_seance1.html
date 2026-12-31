@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cartes-Organes &amp; Mémo Animateur — ETP Médicaments Séance 1 (A4)</title>
+  <style>
+    :root {
+      --ink: #102a43;
+      --muted: #486581;
+      --border: #9fb3c8;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --bg: #f5f7fa;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* Barre d'outils écran */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid #d9e2ec;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(16, 42, 67, 0.06);
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #115e59; }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid #d9e2ec;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Pages A4 */
+    .page {
+      width: 210mm;
+      min-height: 285mm;
+      margin: 18px auto;
+      background: #fff;
+      padding: 12mm 13mm;
+      box-shadow: 0 4px 20px rgba(16, 42, 67, 0.09);
+      border-radius: 6px;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--teal);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .page-header h1 { margin: 0; font-size: 17px; color: var(--teal); }
+    .page-header span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .cut-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Grille de cartes-organes (aucun numéro d'ordre affiché !) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7mm;
+    }
+
+    .organ-card {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 41mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #fcfdff;
+      position: relative;
+    }
+    .organ-card.bonus {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+    }
+    .organ-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .organ-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .organ-hint {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 92%;
+    }
+    .hide-hints .organ-hint { display: none; }
+
+    .bonus-tag {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .tokens-title {
+      margin: 10mm 0 4mm;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+    }
+
+    .tokens-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7mm;
+    }
+    .token-card {
+      border: 2px dashed var(--teal);
+      background: var(--teal-soft);
+      border-radius: 999px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .token-card.sublingual {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .token-icon { font-size: 24px; }
+    .token-card strong { display: block; font-size: 13.5px; }
+    .token-card small { font-size: 11.5px; color: var(--muted); }
+
+    /* Page 2 — Mémo Animateur */
+    .memo-section {
+      border: 1px solid #d9e2ec;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .memo-section h2 {
+      margin: 0 0 7px;
+      font-size: 14px;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .flow-node {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .flow-arrow { color: var(--teal); font-weight: 800; }
+
+    .shortcut-box {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+
+    table.chrono {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.chrono th, table.chrono td {
+      border: 1px solid #d9e2ec;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.chrono th {
+      background: #f0f4f8;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .time-col { width: 92px; font-weight: 700; color: var(--teal); white-space: nowrap; }
+
+    .vf-list { margin: 0; padding-left: 18px; font-size: 12.5px; }
+    .vf-list li { margin-bottom: 5px; }
+    .tag-v { background: #dcfce7; color: #166534; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+    .tag-f { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    .warn-box ul { margin: 5px 0 0; padding-left: 18px; }
+    .warn-box li { margin-bottom: 4px; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        min-height: 296mm;
+        page-break-after: always;
+      }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="btn" href="./index.html">← Retour Bibliothèque ETP</a>
+      <strong style="font-size:14px;">✂️ Planche Cartes-Organes + Mémo Animateur (Séance 1 · 1h30)</strong>
+    </div>
+    <div class="toolbar-right">
+      <label class="toggle-label" title="Masquer les petits indices sous le nom des organes pour corser le puzzle">
+        <input type="checkbox" id="chkHideHints" />
+        Mode Défi (sans indices sur les cartes)
+      </label>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimer (2 pages A4)</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1 : CARTES À DÉCOUPER (ordre volontairement mélangé pour éviter de spoiler le puzzle) -->
+  <section class="page" id="cardsPage">
+    <div class="page-header">
+      <h1>✂️ Atelier ETP Médicaments (Séance 1) — Cartes-Organes à découper</h1>
+      <span>Page 1/2 · Support Groupe (non numéroté)</span>
+    </div>
+    <p class="cut-note">
+      <span>Découper selon les pointillés (les cartes sont volontairement mélangées pour que le groupe cherche l'ordre).</span>
+      <span>Harnais ETP v3.1 · Brouillon</span>
+    </p>
+
+    <div class="cards-grid">
+      <div class="organ-card">
+        <div class="organ-icon">🧠</div>
+        <div class="organ-name">CERVEAU</div>
+        <div class="organ-hint">Lieu d'action des médicaments psychotropes (la cible)</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">🛡️</div>
+        <div class="organ-name">FOIE</div>
+        <div class="organ-hint">Premier tri à l'entrée + usine de transformation</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">👄</div>
+        <div class="organ-name">BOUCHE</div>
+        <div class="organ-hint">Point d'entrée du comprimé (avalé ou sous la langue)</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">💧</div>
+        <div class="organ-name">REINS</div>
+        <div class="organ-hint">« Station d'épuration » : élimination dans les urines</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">🌀</div>
+        <div class="organ-name">INTESTIN GRÊLE</div>
+        <div class="organ-hint">Lieu principal de passage vers la circulation sanguine</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">🫄</div>
+        <div class="organ-name">ESTOMAC</div>
+        <div class="organ-hint">Brassage et dissolution du comprimé</div>
+      </div>
+
+      <div class="organ-card">
+        <div class="organ-icon">🩸</div>
+        <div class="organ-name">SANG</div>
+        <div class="organ-hint">Autoroute de transport vers tout le corps</div>
+      </div>
+
+      <div class="organ-card bonus">
+        <span class="bonus-tag">Module Bonus</span>
+        <div class="organ-icon">🚌</div>
+        <div class="organ-name">BUS « ALBUMINE »</div>
+        <div class="organ-hint">Protéines du sang : transportent en réserve ; seule la part libre agit</div>
+      </div>
+    </div>
+
+    <div class="tokens-title">Jetons « Médicament » à déplacer sur le parcours</div>
+    <div class="tokens-row">
+      <div class="token-card">
+        <span class="token-icon">💊</span>
+        <div>
+          <strong>COMPRIMÉ AVALÉ</strong>
+          <small>Voie orale (parcours complet)</small>
+        </div>
+      </div>
+      <div class="token-card sublingual">
+        <span class="token-icon">👅</span>
+        <div>
+          <strong>COMPRIMÉ SOUS LA LANGUE</strong>
+          <small>Voie sublinguale (raccourci direct)</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 : MÉMO ANIMATEUR PRÊT À POSER SUR TABLE -->
+  <section class="page">
+    <div class="page-header">
+      <h1>🩺 Mémo Animateur — Séance 1 : Représentations &amp; Voyage du comprimé (1h30)</h1>
+      <span>Page 2/2 · Fiche de table soignant</span>
+    </div>
+
+    <div class="memo-section">
+      <h2>1. Corrigé physiologique exact du Puzzle (ordre à valider après co-construction)</h2>
+      <div class="flow-chain">
+        <span class="flow-node">👄 Bouche</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🫄 Estomac</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🌀 Intestin (absorption)</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🛡️ Foie (1er passage = EPP)</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🩸 Sang (Bus albumine)</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🧠 Cerveau (cible)</span><span class="flow-arrow">➔</span>
+        <span class="flow-node">🛡️ Foie &amp; 💧 Reins (élimination)</span>
+      </div>
+      <div class="shortcut-box">
+        <strong>👅 Raccourci sublingual :</strong> <code>Bouche (sous la langue) ➔ 🩸 Sang (veine cave supérieure) ➔ 🧠 Cerveau</code> — évite le 1er passage hépatique (EPP) ➔ action plus rapide (<em>pharmacocinetique_3.pdf &gt; p.24</em>).
+      </div>
+    </div>
+
+    <div class="memo-section">
+      <h2>2. Conducteur minuté (1h30 — Cycle de 3 séances)</h2>
+      <table class="chrono">
+        <thead>
+          <tr>
+            <th>Chrono</th>
+            <th>Étape</th>
+            <th>Animation participative &amp; Relances</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-col">00 – 15 min</td>
+            <td><strong>Accueil &amp; Météo</strong></td>
+            <td>Cadre (confidentialité, droit au silence, pas de réglage d'ordonnance en groupe). Météo rapide en <strong>1 mot</strong> par personne.</td>
+          </tr>
+          <tr>
+            <td class="time-col">15 – 35 min</td>
+            <td><strong>Brainstorming</strong><br/><em>« C'est quoi les médicaments ? »</em></td>
+            <td>Post-it ou tableau en 2 colonnes neutres : <em>Ce qui m'aide / Ce qui m'inquiète ou m'agace</em>. Accueillir l'ambivalence sans contredire.</td>
+          </tr>
+          <tr>
+            <td class="time-col">35 – 42 min</td>
+            <td><strong>☕ Micro-pause (7 min)</strong></td>
+            <td>Indispensable en HDJ pour préserver l'attention avant le puzzle.</td>
+          </tr>
+          <tr>
+            <td class="time-col">42 – 64 min</td>
+            <td><strong>Puzzle des 7 organes</strong><br/>(Voyage du comprimé)</td>
+            <td>Le groupe classe les 7 cartes mélangées + déplace les 2 jetons. Relances : <em>sublingual plus rapide ?</em> / <em>pourquoi bilans foie-reins et hydratation ?</em></td>
+          </tr>
+          <tr>
+            <td class="time-col">64 – 72 min</td>
+            <td><strong>🚌 Bus « Albumine »</strong><br/><em>(Optionnel si groupe frais)</em></td>
+            <td><strong>Si fatigue à 1h05 ➔ reporter en Séance 2.</strong> Sinon : bus = réserve (forme liée) ; passagers descendus = forme libre active. Relance : <em>repas sautés ?</em></td>
+          </tr>
+          <tr>
+            <td class="time-col">72 – 90 min</td>
+            <td><strong>Vrai/Faux &amp; Clôture</strong></td>
+            <td>3 Vrai/Faux à main levée + tour de table de sortie (<em>1 idée retenue</em>) + annonce Séance 2 (action cerveau, repas/LP, effets gênants).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="memo-section">
+      <h2>3. Mini Vrai / Faux de clôture (à main levée, bienveillant)</h2>
+      <ol class="vf-list">
+        <li><em>« Un comprimé agit dès qu'il arrive dans l'estomac. »</em> ➔ <span class="tag-f">FAUX</span> Il doit d'abord passer par l'intestin, le 1er tri du foie, puis le sang jusqu'au cerveau.</li>
+        <li><em>« Un comprimé sous la langue évite le premier passage par le foie et agit plus vite. »</em> ➔ <span class="tag-v">VRAI</span> Raccourci direct vers la circulation sanguine.</li>
+        <li><em>« Le foie et les reins servent à transformer et éliminer le médicament. »</em> ➔ <span class="tag-v">VRAI</span> C'est le rôle « usine de transformation + station d'épuration ».</li>
+      </ol>
+    </div>
+
+    <div class="warn-box">
+      <strong>⚠️ 4 points de vigilance soignant pour mardi matin :</strong>
+      <ul>
+        <li><strong>Terminologie :</strong> ne pas dire « deuxième passage hépatique » ➔ distinguer <em>1er passage à l'entrée (EPP)</em> puis <em>transformation/élimination</em> (foie + reins).</li>
+        <li><strong>Analogie du Bus :</strong> bien préciser que « moins de bus (manger très peu) » = <strong>risque d'effets gênants / surdosage</strong>, et non un médicament « plus efficace ».</li>
+        <li><strong>Distinction image / réel :</strong> annoncer explicitement <em>« c'est une image pour comprendre »</em> (vigilance littéralité).</li>
+        <li><strong>Sources :</strong> basé sur <code>medicaments_observance_iatrogenie.md</code> et <code>pharmacodynamie_bases_etp.md</code> (statut <em>À compléter</em> — relecture soignant avant validation Boucle 4).</li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("chkHideHints").addEventListener("change", function (e) {
+      document.getElementById("cardsPage").classList.toggle("hide-hints", e.target.checked);
+    });
+  </script>
+</body>
+</html>
